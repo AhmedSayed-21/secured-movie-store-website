@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sty.css') }}" />
+    <title>Admin Profile</title>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="brand">Movie Store</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </header>
+
+    <div class="container-xl">
+        <div class="row">
+            <div class="col-xl-4">
+                <div class="card">
+                    <div class="card-header">Movie Poster</div>
+                    <div class="card-body text-center">
+                        <div class="small text-muted mb-3">JPG or PNG no larger than 5 MB</div>
+                        <form id="files" method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="form_name" value="upload_photo">
+                            <input id="img-account-profile-file" type="file" name="profile_picture"
+                                class="form-control mb-2">
+                            <button class="btn btn-primary" type="submit">Upload new image</button>
+                            <input type="hidden" name="form_id" value="files">
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-8">
+                <div class="card">
+                    <div class="card-header">Movie Details</div>
+                    <div class="card-body">
+                        <form id="data" method="POST">
+                            <input type="hidden" name="form_name" value="update_user_data">
+                            <div class="form-group">
+                                <p for="inputTitle">Title</p>
+                                <input class="form-control" name="title" id="inputTitle" type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <p for="inputGenre">Genre</p>
+                                <input class="form-control" name="genre" id="inputGenre" type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <p for="inputReleaseYear">Release Year</p>
+                                <input class="form-control" name="release_year" id="inputReleaseYear" type="text"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <p for="inputDirector">Director</p>
+                                <input class="form-control" name="director" id="inputDirector" type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <p for="inputRating">Rating</p>
+                                <input class="form-control" name="rating" id="inputRating" type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <p for="inputDescription">Description</p>
+                                <input class="form-control" name="description" id="inputDescription" type="text"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <p for="inputPrice">Price</p>
+                                <input class="form-control" name="price" id="inputPrice" type="text" required>
+                            </div>
+
+                            <button class="btn btn-primary" type="submit">Save changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
